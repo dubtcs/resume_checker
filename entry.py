@@ -3,65 +3,23 @@ import os
 import ata
 
 def main():
-    ata.start(True)    
-    # This is just for testing
-    # Command line is not acceptable for final submission    
+    ata.start()
     if("-bare" in sys.argv):
-        print("Input quit to bail")
-        user_input = "help"
-        documents = []
-        question = ""
-        prompt = ""
+        print("You're speaking to the agent.")
+        print("Format messages as: MSG | [path/to/attachments]")
+        print("Example: What is this? | picture.png")
+        user_input = ""
+        c: ata.chat = ata.chat()
         while(user_input != "quit"):
-            if(user_input == "run"):
-                response = ata.new_chat(documents, question)
-                print(response)
-
-            elif(user_input == "documents"):
-                documents = []
-                print("Enter a string to add to document list. Empty string will end document compilation.")
-                while(True):
-                    user_input = input()
-                    if(user_input == ""):
-                        break
-                    documents.append(user_input)
-
-            elif(user_input == "append"):
-                print("Enter a string to add to document list. Empty string will end document compilation.")
-                breaker = False
-                while(True):
-                    user_input = input()
-                    if(user_input == ""):
-                        break
-                    documents.append(user_input)
-
-            elif(user_input == "prompt"):
-                print("Enter a string to be the new AI prompt.")
-                prompt = input()
-                user_input = ""
-
-            elif(user_input == "question"):
-                print("Enter a string to be the new user question.")
-                question = input()
-                user_input = ""
-
-            elif(user_input == "help"):
-                print("""
-Commands:
-append      : Append new entries to documents list
-documents   : Enter new documents list
-help        : Show help list
-prompt      : Enter a new prompt. This controls how the AI responds and formats its responses.
-question    : Enter a new user question
-quit        : Quit the program
-run         : Run current prompt setup
-""")
-
-            
-            print("Enter a command:")
             user_input = input()
-
+            if(user_input != "quit"):
+                splits = user_input.split('|')
+                attachments = []
+                if(len(splits) > 1):
+                    for i in range(1, len(splits)):
+                        with open(splits[i].lstrip(), "rb") as f:
+                            attachments.append(f.read())
+                print(f"Agent: {c.say(splits[0], attachments)}")
 
 if __name__ == "__main__":
     main()
-    

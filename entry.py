@@ -6,10 +6,10 @@ def main():
     ata.start()
     if("-bare" in sys.argv):
         print("You're speaking to the agent.")
-        print("Format messages as: MSG | [path/to/attachments]")
-        print("Example: What is this? | picture.png")
+        print("\tFormat messages as: MSG | [path/to/attachments]")
+        print("\tExample: What is this? | picture.png")
         user_input = ""
-        c: ata.chat = ata.chat("")
+        c: ata.chat = ata.chat()
         while(True):
             user_input = input()
             if(user_input[0] == '!'):

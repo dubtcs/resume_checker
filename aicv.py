@@ -12,7 +12,7 @@ import ollama
 _MODEL = "llava"
 
 def run_prompt(history: list[dict]) -> str:
-    print("Running prompt.")
+    # print("Running prompt.")
     response = ollama.chat(
         model=_MODEL,
         messages=history

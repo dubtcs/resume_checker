@@ -1,13 +1,9 @@
-# AI Comms
+# AI Comms VISION
 
 import subprocess
 import time
 import urllib.error
 import urllib.request
-from sentence_transformers import SentenceTransformer
-import faiss
-import numpy as np
-import requests
 import ollama
 
 # ollama pull llama3.2:3b

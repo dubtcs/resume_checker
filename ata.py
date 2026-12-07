@@ -31,7 +31,7 @@ def wrap(msg: str, attachments: list[bytes] = []) -> dict:
 # Documents are both the documents and full chat history
 class chat:
     _history: list[dict] = [
-        # wrap(default_prompt)
+        wrap(default_prompt)
     ]
     def say(self, message: str, attachments: list[bytes] = []) -> str:
         self._history.append(wrap(message, attachments))

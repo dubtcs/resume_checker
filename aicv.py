@@ -15,17 +15,11 @@ import ollama
 
 _MODEL = "llava"
 
-def run_prompt(question: str, attachment: bytes) -> str:
+def run_prompt(history: list[dict]) -> str:
     print("Running prompt.")
     response = ollama.chat(
         model=_MODEL,
-        messages=[
-            {
-                "role": "user",
-                "content": question,
-                "images": [attachment],
-            }
-        ]
+        messages=history
     )
     if(response.message.content):
         return response.message.content

@@ -25,7 +25,7 @@ def wrap(msg: str, attachments: list[bytes] = []) -> dict:
     return {
         "role":"user",
         "content":msg,
-        "attachments":attachments
+        "images":attachments
     }
 
 # Documents are both the documents and full chat history

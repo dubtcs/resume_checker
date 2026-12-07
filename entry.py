@@ -14,7 +14,7 @@ def main():
         prompt = ""
         while(user_input != "quit"):
             if(user_input == "run"):
-                response = ata.new_chat(documents, question, prompt)
+                response = ata.new_chat(documents, question)
                 print(response)
 
             elif(user_input == "documents"):

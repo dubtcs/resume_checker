@@ -58,7 +58,7 @@ def run_prompt(documents: list[str], question: str, prompt: str) -> str:
         [item["text"] for item in results]
     )
 
-    prompt = f"""{prompt}\nContext:\n{context}\nQuestion:\n{question}"""
+    prompt = f"""{prompt}\nCONTEXT:\n{context}\nQUESTION:\n{question}"""
 
     response = requests.post(
         "http://localhost:11434/api/generate",

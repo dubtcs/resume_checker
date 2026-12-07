@@ -9,10 +9,23 @@ def main():
         print("Format messages as: MSG | [path/to/attachments]")
         print("Example: What is this? | picture.png")
         user_input = ""
-        c: ata.chat = ata.chat()
-        while(user_input != "quit"):
+        c: ata.chat = ata.chat("")
+        while(True):
             user_input = input()
-            if(user_input != "quit"):
+            if(user_input[0] == '!'):
+                splits = user_input.split(' ', 1)
+                if(splits[0] == "!quit"):
+                    break
+                elif(splits[0] == "!spill"):
+                    print(c.spill())
+                elif(splits[0] == "!new"):
+                    if(len(splits) > 1):
+                        c = ata.chat(splits[1])
+                        print(f"New chat started, system prompt: {splits[1]}")
+                    else:
+                        c = ata.chat()
+                        print("New chat started.")
+            else:
                 splits = user_input.split('|')
                 attachments = []
                 if(len(splits) > 1):

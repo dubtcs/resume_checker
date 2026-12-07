@@ -30,9 +30,16 @@ def wrap(msg: str, attachments: list[bytes] = []) -> dict:
 
 # Documents are both the documents and full chat history
 class chat:
-    _history: list[dict] = [
-        wrap(default_prompt)
-    ]
+    _history: list[dict] = []
+    def __init__(self, system_prompt: str = default_prompt) -> None:
+        self._history = [
+            wrap(system_prompt)
+        ]
+    def spill(self) -> list[str]:
+        r = []
+        for i in self._history:
+            r.append(i["content"])
+        return r
     def say(self, message: str, attachments: list[bytes] = []) -> str:
         self._history.append(wrap(message, attachments))
         response = aicv.run_prompt(self._history)

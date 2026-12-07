@@ -11,6 +11,9 @@ import requests
 import ollama
 
 # ollama pull llama3.2:3b
+# ollama pull llama3.2-vision
+
+_MODEL = "llama3.2-vision"
 
 def run_prompt(documents: list[str], question: str, prompt: str) -> str:
     embedding_model = SentenceTransformer(
@@ -84,7 +87,7 @@ def start(host: str = "http://localhost:11434", timeout_s: float = 10.0) -> bool
     if shit_running():
         return True
 
-    ollama = subprocess.Popen( # type: ignore
+    subprocess.Popen( # type: ignore
         ["ollama", "serve"],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,

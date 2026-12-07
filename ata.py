@@ -1,7 +1,7 @@
 # AI to APP
 # APP to AI
 
-import aic
+import aicv
 
 default_prompt = """
 You are a resume analyst. A user will supply you with multiple job postings and their resume.
@@ -21,30 +21,28 @@ Suggest keywords that can be used to improve the resume and where to use them.
 Provide additional help related to the resume to the user as they request.
 """
 
-# Documents are both the documents and full chat history
-_documents = []
-_question = default_question
-_prompt = default_prompt
+def wrap(msg: str, attachments: list[bytes] = []) -> dict:
+    return {
+        "role":"user",
+        "content":msg,
+        "attachments":attachments
+    }
 
-def start(bare_mode: bool = False) -> bool:
-    status = aic.start()
+# Documents are both the documents and full chat history
+class chat:
+    _history: list[dict] = [
+        # wrap(default_prompt)
+    ]
+    def say(self, message: str, attachments: list[bytes] = []) -> str:
+        self._history.append(wrap(message, attachments))
+        response = aicv.run_prompt(self._history)
+        self._history.append({"role":"assistant","content":response})
+        return response
+
+def start() -> bool:
+    status = aicv.start()
     if(status):
         print("Shit is running son.")
     else:
         print("Shit is FUCKED!")
     return status
-
-class chat_instance:
-    docs: list[str]
-    question: str
-    prompt: str
-
-def new_chat(documents: list[str], question: str = default_question, prompt: str = default_prompt) -> str:
-    _documents = documents
-    _question = question
-    response = aic.run_prompt(_documents, _question, _prompt)
-    return response
-
-def chat_question(question: str) -> str:
-    _question = question
-    return aic.run_prompt(_documents, _question, _prompt)
